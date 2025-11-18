@@ -1,0 +1,258 @@
+/* 기본 스타일 및 변수 설정 */
+:root {
+    --primary-color: #ffffff;
+    --secondary-color: rgba(255, 255, 255, 0.7);
+    --background-start: #1d2b64;
+    --background-mid: #4a0e4e;
+    --background-end: #f8cdda;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color);
+    background: linear-gradient(135deg, var(--background-start), var(--background-mid), var(--background-end));
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden; /* 애니메이션이 화면을 벗어나지 않도록 */
+}
+
+/* 배경 그라데이션 애니메이션 */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    z-index: 10;
+    padding: 20px;
+}
+
+#title {
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* 화면이 좁아지면 줄바꿈 */
+    gap: 15px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    min-width: 80px;
+}
+
+.time-value {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.time-label {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* 카운트다운 종료 시 메시지 */
+.message {
+    display: none; /* 평소에는 숨김 */
+    font-size: 2.5rem;
+    font-weight: 600;
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- 설정 버튼 및 모달 스타일 --- */
+.settings-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--primary-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.settings-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(45deg);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 90%;
+    max-width: 400px;
+    color: var(--primary-color);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--primary-color);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+/* 날짜 선택 박스 그룹 */
+.date-select-group {
+    display: flex;
+    gap: 10px;
+}
+
+.date-select-group select {
+    width: 100%;
+    /* 기존 input 스타일 상속 */
+    flex: 1;
+    padding: 10px 5px; /* 좌우 패딩을 줄여 텍스트가 잘리지 않도록 조정 */
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--primary-color);
+    font-family: 'Poppins', sans-serif;
+    -webkit-appearance: none; /* 기본 화살표 제거 (Chrome, Safari) */
+    -moz-appearance: none; /* 기본 화살표 제거 (Firefox) */
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: .65em auto;
+    text-align: center;
+}
+
+.date-select-group select option {
+    background: var(--background-mid);
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary-color);
+    color: var(--background-mid);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--secondary-color);
+}
+
+/* --- 반응형 디자인 (데스크톱) --- */
+/* 768px 이상 화면에서 적용될 스타일 */
+@media (min-width: 768px) {
+    #title {
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+    }
+
+    .countdown {
+        gap: 40px;
+    }
+
+    .time-unit {
+        min-width: 150px;
+    }
+
+    .time-value {
+        font-size: 6rem;
+    }
+
+    .time-label {
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .message {
+        font-size: 4rem;
+    }
+}
